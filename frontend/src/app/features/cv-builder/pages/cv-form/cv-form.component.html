@@ -1,0 +1,140 @@
+<div class="page">
+  <div class="container">
+    <div class="hero">
+      <h1>Generador de CV con IA</h1>
+      <p>
+        Completa tu información profesional para generar un currículum de alto impacto.
+      </p>
+    </div>
+
+    <div class="layout">
+      <div class="form-card">
+        <form [formGroup]="cvForm" (ngSubmit)="onSubmit()" class="form-grid">
+          <div class="full-width">
+            <h2>Información Personal</h2>
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">Nombre completo</label>
+            <input id="fullName" type="text" formControlName="fullName" />
+            <small *ngIf="fieldInvalid('fullName')">Ingresa un nombre válido.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input id="email" type="email" formControlName="email" />
+            <small *ngIf="fieldInvalid('email')">Ingresa un correo válido.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Teléfono</label>
+            <input id="phone" type="text" formControlName="phone" />
+            <small *ngIf="fieldInvalid('phone')">Ingresa un teléfono válido.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="city">Ciudad</label>
+            <input id="city" type="text" formControlName="city" />
+            <small *ngIf="fieldInvalid('city')">Este campo es obligatorio.</small>
+          </div>
+
+          <div class="full-width">
+            <h2>Perfil Profesional</h2>
+          </div>
+
+          <div class="form-group">
+            <label for="professionalTitle">Título profesional</label>
+            <input id="professionalTitle" type="text" formControlName="professionalTitle" />
+            <small *ngIf="fieldInvalid('professionalTitle')">Este campo es obligatorio.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="yearsOfExperience">Años de experiencia</label>
+            <input id="yearsOfExperience" type="text" formControlName="yearsOfExperience" />
+            <small *ngIf="fieldInvalid('yearsOfExperience')">Este campo es obligatorio.</small>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="summary">Resumen breve</label>
+            <textarea id="summary" rows="4" formControlName="summary"></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="experience">Experiencia laboral</label>
+            <textarea id="experience" rows="5" formControlName="experience"></textarea>
+            <small *ngIf="fieldInvalid('experience')">
+              Describe tu experiencia con al menos 20 caracteres.
+            </small>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="education">Educación</label>
+            <textarea id="education" rows="4" formControlName="education"></textarea>
+            <small *ngIf="fieldInvalid('education')">
+              Ingresa tu formación académica.
+            </small>
+          </div>
+
+          <div class="full-width">
+            <h2>Habilidades y valor profesional</h2>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="technicalSkills">Habilidades técnicas</label>
+            <textarea id="technicalSkills" rows="4" formControlName="technicalSkills"></textarea>
+            <small *ngIf="fieldInvalid('technicalSkills')">
+              Este campo es obligatorio.
+            </small>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="softSkills">Habilidades blandas</label>
+            <textarea id="softSkills" rows="4" formControlName="softSkills"></textarea>
+            <small *ngIf="fieldInvalid('softSkills')">
+              Este campo es obligatorio.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="languages">Idiomas</label>
+            <input id="languages" type="text" formControlName="languages" />
+            <small *ngIf="fieldInvalid('languages')">Este campo es obligatorio.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="certifications">Certificaciones</label>
+            <input id="certifications" type="text" formControlName="certifications" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="projects">Proyectos destacados</label>
+            <textarea id="projects" rows="4" formControlName="projects"></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="interests">Intereses profesionales</label>
+            <textarea id="interests" rows="4" formControlName="interests"></textarea>
+          </div>
+
+          <div class="full-width actions">
+            <button type="submit" [disabled]="loading">
+              {{ loading ? 'Generando...' : 'Generar CV' }}
+            </button>
+
+            <button
+              type="button"
+              class="secondary-button"
+              [disabled]="!generatedCv || downloading"
+              (click)="downloadPdf()">
+              {{ downloading ? 'Descargando...' : 'Descargar PDF' }}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="preview-column">
+        <app-cv-preview [cvData]="generatedCv"></app-cv-preview>
+      </div>
+    </div>
+  </div>
+</div>
